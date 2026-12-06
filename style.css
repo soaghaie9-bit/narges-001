@@ -1,0 +1,352 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at center, #211b38 0%, #101018 65%, #08080d 100%);
+    color: #f5f0e6;
+    font-family: 'Montserrat', sans-serif;
+    overflow: hidden;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 25px;
+}
+
+.top-label {
+    position: absolute;
+    top: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #b7a16e;
+    white-space: nowrap;
+}
+
+.status {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #d6b45c;
+    border-radius: 50%;
+    margin-right: 10px;
+    box-shadow: 0 0 12px #d6b45c;
+}
+
+.main-content {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    animation: appear 1.5s ease forwards;
+    z-index: 2;
+}
+
+.symbol {
+    color: #d6b45c;
+    font-size: 35px;
+    margin-bottom: 25px;
+    animation: glow 3s infinite alternate;
+}
+
+.subtitle {
+    color: #b7a16e;
+    font-size: 10px;
+    letter-spacing: 6px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(45px, 9vw, 85px);
+    font-weight: 500;
+    letter-spacing: 8px;
+    color: #f5f0e6;
+}
+
+h1 span {
+    color: #d6b45c;
+}
+
+.line {
+    width: 90px;
+    height: 1px;
+    background: #d6b45c;
+    margin: 28px auto;
+    box-shadow: 0 0 12px #d6b45c;
+}
+
+h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    line-height: 1.8;
+    font-weight: 400;
+    letter-spacing: 3px;
+}
+
+.description {
+    color: #a7a3b2;
+    font-size: 12px;
+    line-height: 2;
+    max-width: 400px;
+    margin: 20px auto 35px;
+}
+
+button {
+    background: linear-gradient(110deg, #d6b45c, #f3d996);
+    color: #17120a;
+    border: none;
+    padding: 17px 25px;
+    min-width: 260px;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    transition: 0.35s;
+}
+
+button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 35px #d6b45c44;
+}
+
+.arrow {
+    margin-left: 15px;
+    font-size: 16px;
+}
+
+.footer-text {
+    margin-top: 65px;
+    color: #777383;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.particles {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #d6b45c;
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: float 8s infinite ease-in-out;
+}
+
+.loading-screen {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: #101018;
+    z-index: 5;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 25px;
+    color: #d6b45c;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.loading-screen.active {
+    display: flex;
+}
+
+.loader {
+    width: 45px;
+    height: 45px;
+    border: 2px solid #49402b;
+    border-top-color: #d6b45c;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 5px #d6b45c; }
+    to { text-shadow: 0 0 25px #d6b45c; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-35px); }
+}
+
+@media (max-width: 500px) {
+    h2 {
+        font-size: 16px;
+    }
+
+    .subtitle {
+        letter-spacing: 3px;
+    }
+
+    button {
+        min-width: 230px;
+    }
+
+    .footer-text {
+        margin-top: 45px;
+    }
+}
+
+/* QR PAGE */
+
+.qr-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.qr-subtitle {
+    color: #d6b45c;
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
+
+.qr-container h1 {
+    font-size: clamp(30px, 6vw, 55px);
+}
+
+.qr-description {
+    color: #aaa5b5;
+    font-size: 13px;
+    margin: 20px 0 30px;
+}
+
+.qr-frame {
+    background: white;
+    padding: 18px;
+    border: 1px solid #d6b45c;
+    box-shadow: 0 0 35px #d6b45c33;
+}
+
+#qrcode {
+    width: 220px;
+    height: 220px;
+}
+
+#qrcode img {
+    display: block;
+}
+
+.qr-instruction {
+    color: #d6b45c;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 30px;
+}
+
+.qr-footer {
+    color: #777383;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-top: 45px;
+}
+
+
+/* SPECIAL PAGE */
+
+.special-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+}
+
+.special-label {
+    color: #d6b45c;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 35px;
+}
+
+.special-symbol {
+    color: #d6b45c;
+    font-size: 50px;
+    animation: glow 3s infinite alternate;
+}
+
+.special-container h1 {
+    font-size: clamp(28px, 6vw, 55px);
+    letter-spacing: 4px;
+}
+
+.special-line {
+    width: 100px;
+    height: 1px;
+    background: #d6b45c;
+    margin: 30px auto;
+}
+
+.special-container h2 {
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.special-message {
+    color: #aaa5b5;
+    max-width: 480px;
+    font-size: 13px;
+    line-height: 2.2;
+}
+
+.birthday-title {
+    color: #d6b45c;
+    margin-top: 45px;
+}
+
+.birthday-name {
+    font-family: 'Cinzel', serif;
+    font-size: 35px;
+    letter-spacing: 8px;
+    margin-top: 15px;
+}
+
+.special-footer {
+    color: #777383;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 65px;
+}
