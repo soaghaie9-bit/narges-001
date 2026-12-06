@@ -1,56 +1,32 @@
 
-<!DOCTYPE html>
-<html lang="en">
+<section class="birthday-video-section">
 
-<head>
+    <div class="video-intro">
+        <p>A SPECIAL MOMENT FOR YOU</p>
+        <h1>YOUR SURPRISE</h1>
+    </div>
 
-    <meta charset="UTF-8">
+    <button id="playButton" class="play-button">
+        PLAY YOUR SURPRISE
+    </button>
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <video id="birthdayVideo" class="birthday-video" playsinline controls>
+        <source src="birthday.mp4" type="video/mp4">
+        مرورگر شما از پخش ویدئو پشتیبانی نمی‌کند.
+    </video>
 
-    <title>NARGES 001 | SPECIAL EXPERIENCE</title>
+</section>
 
-    <link rel="stylesheet" href="style.css">
+<script>
+const playButton = document.getElementById("playButton");
+const birthdayVideo = document.getElementById("birthdayVideo");
 
-</head>
-
-<body>
-
-    <main class="special-container">
-
-        <p class="special-label">
-            ACCESS GRANTED · NARGES 001
-        </p>
-
-        <div class="special-symbol">✦</div>
-
-        <h1>WELCOME TO YOUR WORLD</h1>
-
-        <div class="special-line"></div>
-
-        <h2>
-            THIS MOMENT IS ALL YOURS
-        </h2>
-
-        <p class="special-message">
-            Some people are more than just people.
-            They are beautiful parts of our lives.
-            And today, this experience is all about you.
-        </p>
-
-        <h1 class="birthday-title">
-            HAPPY BIRTHDAY
-        </h1>
-
-        <p class="birthday-name">
-            NARGES
-        </p>
-
-        <p class="special-footer">
-            MADE WITH LOVE · NARGES 001
-        </p>
-
-    </main>
-
-</body>
-</html>
+playButton.addEventListener("click", async () => {
+    try {
+        await birthdayVideo.play();
+        playButton.style.display = "none";
+    } catch (error) {
+        alert("Video could not be played. Please try again.");
+    }
+});
+</script>
